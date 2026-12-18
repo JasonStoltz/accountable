@@ -1,4 +1,6 @@
-The MVP is built and its automated tests pass. `docs/intent.md` says what it is, `docs/spec.md` has the requirements and design, `docs/TECH_STACK.md` has the stack, and `docs/plan.md` is the build plan that was followed. Stage 6 is complete.
+The MVP is built and its automated tests pass. `docs/spec.md` describes the product as it stands, and `docs/TECH_STACK.md` has the stack. Stage 6 is complete.
+
+The docs are reorganized for future changes: each change has its own folder in `docs/changes/`, and the MVP's intent and build plan are in `docs/changes/mvp/`.
 
 ## Build progress
 
@@ -90,10 +92,8 @@ A third review of the `mvp` branch against `main` using `docs/REVIEW.md` found t
 
 ### Nits
 
-Both still open:
-
-1. **Clear search also clears the filter:** with a status or stage filter on, it drops the filter as well as the search, though T7 only mentions the search. A test asserts this for the won list, so it's deliberate, but the spec doesn't say so.
-2. **SQLite handling outside `db.py`:** `crm/timeline.py` works around SQLite returning union columns as text, and the plan keeps SQLite-specific code in `db.py`. It's harmless today.
+1. **Clear search also clears the filter:** with a status or stage filter on, it drops the filter as well as the search, though T7 only mentions the search. A test asserts this for the won list, so it's deliberate, but the spec didn't say so. Fixed: T7 now does.
+2. **SQLite handling outside `db.py`:** `crm/timeline.py` works around SQLite returning union columns as text, and the plan keeps SQLite-specific code in `db.py`. It's harmless today, and the spec now lists it as the one exception.
 
 `npm test` now runs 1,368 tests.
 
