@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Accountable mockup B: Compact</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="shared/base.css">
+<!-- Mockup B, Compact: as much as possible on one screen. Midnight sidebar, one strip of figures, list-like board columns. -->
+<style>
+body { display: grid; grid-template-columns: 184px minmax(0, 1fr); min-width: 1024px; font-size: 13px; }
+.side { background: var(--ink); color: var(--mist); padding: 20px 10px; min-height: 100vh; }
+.wordmark { font-size: 17px; font-weight: 700; color: #fff; padding: 0 10px 20px; letter-spacing: -.01em; }
+nav { position: sticky; top: 12px; }
+nav a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; color: var(--mist); font-weight: 500; }
+nav a:hover { background: rgb(205 216 219 / .08); text-decoration: none; }
+nav a[aria-current] { background: rgb(205 216 219 / .16); color: #fff; font-weight: 600; } nav a[aria-current] svg { color: var(--green); }
+nav a:focus-visible { outline-color: var(--green); }
+main { padding: 16px 20px 24px; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+header h1 { font-size: 20px; } .primary { padding: 7px 12px; }
+.row { display: grid; gap: 12px; margin-bottom: 12px; }
+.panel { padding: 14px 16px; border-radius: 12px; }
+h2 { font-size: 13.5px; } h2 span { font-weight: 400; color: var(--quiet); margin-left: 6px; }
+.strip { display: grid; grid-template-columns: 1.5fr 1fr 1.3fr 1.2fr; padding: 14px 0; }
+.strip > section { padding: 0 18px; } .strip > section + section { border-left: 1px solid var(--line); }
+.strip h2 { color: var(--quiet); font-weight: 500; font-size: 13px; }
+.fig { font-size: 23px; font-weight: 600; letter-spacing: -.05em; line-height: 1.3; margin-top: 2px; }
+.fig small { font: 400 13px "Instrument Sans"; letter-spacing: 0; color: var(--quiet); margin-left: 4px; } .fig small.late { color: var(--late); font-weight: 600; }
+.strip .split { margin-top: 8px; } .strip .split i { height: 6px; }
+.charts { grid-template-columns: 1.6fr 1fr; } .charts .chart { margin-top: 6px; }
+.funnel { display: grid; grid-template-columns: repeat(5, 1fr); margin: 12px -16px 0; }
+.funnel li { padding: 0 16px; } .funnel li + li { border-left: 1px solid var(--line); }
+.funnel .top { display: flex; justify-content: space-between; align-items: baseline; }
+.funnel b.mono { font-size: 17px; letter-spacing: -.04em; }
+.funnel .track { background: var(--page); border-radius: 4px; margin: 6px 0; } .funnel .track i { display: block; height: 14px; border-radius: 0 4px 4px 0; background: var(--c); }
+.lists { grid-template-columns: 1fr 1.12fr; margin: 0; }
+.lists ul { margin: 8px 0 -4px; }
+.lists li { display: grid; align-items: center; gap: 10px; height: 31px; } .lists li + li { border-top: 1px solid var(--line); }
+.fu li { gap: 8px; grid-template-columns: 16px minmax(0, 1fr) auto auto; } .ra li { gap: 8px; grid-template-columns: 16px minmax(0, 1fr) auto auto; }
+.lists li p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .lists .when { text-align: right; font-size: 12px; }
+.lists input { width: 16px; height: 16px; } .lists svg.i { width: 15px; height: 15px; color: var(--quiet); }
+.lists a { white-space: nowrap; }
+/* Pipeline */
+.summary { display: flex; gap: 36px; padding: 12px 18px; margin-bottom: 12px; align-items: baseline; }
+.summary div { display: flex; gap: 8px; align-items: baseline; } .summary dt { color: var(--quiet); } .summary dd { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.04em; }
+.scroll { overflow-x: auto; margin: 0 -20px; padding: 0 20px 20px; }
+.board { display: grid; grid-template-columns: repeat(6, minmax(168px, 1fr)); gap: 10px; align-items: start; }
+.col { padding: 0; overflow: hidden; }
+.col .top { padding: 12px 12px 10px; }
+.col h2 { display: flex; align-items: center; gap: 7px; font-size: 14px; } .col h2 .n { margin-left: auto; color: var(--quiet); font-weight: 500; font-size: 12.5px; }
+.add { display: flex; align-items: center; gap: 4px; width: 100%; border-top: 1px solid var(--line); color: var(--link); font-size: 12px; font-weight: 600; padding: 8px 11px; } .add:hover { background: #F7FAFA; } .add:focus-visible { outline-offset: -2px; } .add svg.i { width: 13px; height: 13px; stroke-width: 2.25; }
+.col .figs { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; }
+.card { display: block; color: inherit; background: #fff; border-top: 1px solid var(--line); padding: 9px 12px 10px; } .card:hover { background: #F7FAFA; text-decoration: none; }
+.card h3 { font-size: 13px; } .card .line { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; color: var(--quiet); }
+.card .org { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .card .who { font-size: 11px; font-weight: 600; }
+.card .value { font-weight: 600; font-size: 13.5px; color: var(--ink); } .card .line + .line { margin-top: 3px; } .card .tag-late { font-size: 10.5px; padding: 2px 5px; font-family: "Instrument Sans"; letter-spacing: 0; }
+@media (max-width: 1439px) {
+  .card { padding-inline: 10px; } .card .line { gap: 3px; font-size: 11.5px; }
+  .lists li { grid-template-columns: 16px minmax(0, 1fr) auto; height: 46px; row-gap: 0; align-content: center; }
+  .lists li > a { grid-column: 2; grid-row: 2; } .lists .when { grid-column: 3; grid-row: 1; }
+}
+</style>
+<script src="shared/data.js"></script>
+<script>
+const render = () => `${sidebar()}<main>
+<section data-screen="dashboard">
+  <header><h1>Dashboard</h1>${addDeal}</header>
+  <div class="panel strip row" style="gap:0">
+    <section><h2>Open pipeline</h2><p class="fig mono">${usd(OPEN.value)}<small>${OPEN.n} deals</small></p>${stageSplit()}</section>
+    <section><h2>Expected revenue</h2><p class="fig mono">${usd(OPEN.expected)}</p><p class="quiet">From the open deals</p></section>
+    <section><h2>Won this month</h2><p class="fig mono">${usd(THIS_MONTH.value)}<small>${plural(THIS_MONTH.n, 'deal')}</small></p><p style="color:var(--green-text)">${wonChange()}</p></section>
+    <section><h2>Follow-ups</h2><p class="fig mono"><span class="late">${OVERDUE.length}</span><small class="late">overdue</small></p><p class="quiet">${UPCOMING.length} due in the next 7 days</p></section>
+  </div>
+  <div class="row charts">
+    <section class="panel"><h2>Revenue won<span>by month</span></h2><div class="chart" id="line"></div></section>
+    <section class="panel"><h2>Deals won<span>by month</span></h2><div class="chart" id="bars"></div></section>
+  </div>
+  <section class="panel row" style="display:block"><h2>Sales funnel<span>value that reached each stage, from deals added in the last 12 months</span></h2>
+    <ul class="funnel">${FUNNEL.map((s, i) => `<li><div class="top"><span><b>${s.name}</b></span><b class="mono">${short(s.value)}</b></div><div class="track"><i style="${color(s.id)};width:${s.value / FUNNEL[0].value * 100}%"></i></div><div class="top quiet"><span>${s.n} deals</span><span>${i ? `${s.share}% of ${FUNNEL[i - 1].name}` : 'All deals'}</span></div></li>`).join('')}</ul></section>
+  <div class="row lists">
+    <section class="panel fu"><h2>Follow-ups</h2><ul>${FOLLOW_UPS.map(f => `<li><input type="checkbox" aria-label="Mark done: ${f.text}"><p title="${f.text}">${f.text}</p><a href="#dashboard">${f.about}</a><p class="when ${f.overdue ? 'late' : 'quiet'}">${f.overdue ? '<b style="margin-right:4px">Overdue</b> ' : ''}<span class="mono">${day(f.date)}</span></p></li>`).join('')}</ul></section>
+    <section class="panel ra"><h2>Recent activity</h2><ul>${RECENT.map(r => `<li>${icon(r.type)}<p title="${r.text}">${r.text}</p><a href="#dashboard">${r.about}</a><p class="when quiet mono">${r.when}</p></li>`).join('')}</ul></section>
+  </div>
+</section>
+<section data-screen="pipeline">
+  <header><h1>Pipeline</h1>${addDeal}</header>
+  <dl class="panel summary"><div><dt>Open deals</dt><dd class="mono">${OPEN.n}</dd></div><div><dt>Total value</dt><dd class="mono">${usd(OPEN.value)}</dd></div><div><dt>Expected revenue</dt><dd class="mono">${usd(OPEN.expected)}</dd></div></dl>
+  <div class="scroll"><div class="board">${COLUMNS.map(c => `<section class="col panel" aria-label="${c.name}"><div class="top">
+    <h2><i class="dot" style="${color(c.id)}"></i>${c.name}<span class="n mono">${c.n}</span></h2>
+    <div class="figs"><span class="quiet">Value</span><b class="mono">${usd(c.value)}</b></div><div class="figs" style="margin-top:1px"><span class="quiet">Expected</span><span class="mono">${usd(c.expected)}</span></div></div>
+    <button class="add" aria-label="Add deal to ${c.name}">${icon('plus')}Add deal</button>
+    ${c.cards.map(d => `<a class="card" href="#pipeline"><h3>${d.name}</h3><div class="line"><span class="org">${d.org}</span><span class="who" title="${d.contact}">${d.initials}</span></div><div class="line mono"><span class="value">${usd(d.value)}</span><span>${d.p}%</span></div><div class="line mono"><span class="${d.late ? 'late' : ''}">${day(d.close)}</span>${d.late ? '<span class="tag-late">Late</span>' : ''}</div></a>`).join('')}
+  </section>`).join('')}</div></div>
+</section></main>`;
+const drawCharts = () => { lineChart(document.getElementById('line'), { h: 190, dots: true }); barChart(document.getElementById('bars'), { h: 190, thick: 16 }); };
+</script>
+</head>
+<body></body>
+</html>

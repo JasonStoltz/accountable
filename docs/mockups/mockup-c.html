@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Accountable mockup C: Visual</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="shared/base.css">
+<!-- Mockup C, Visual: the pipeline is the picture. Flowing funnel, a value bar across the board, columns tinted by stage. -->
+<style>
+body { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-width: 1024px; }
+.side { margin: 16px 0 16px 16px; background: #fff; border-radius: 16px; box-shadow: var(--shadow); padding: 24px 12px; position: sticky; top: 16px; height: calc(100vh - 32px); max-height: 868px; }
+.wordmark { font-size: 20px; font-weight: 700; letter-spacing: -.02em; padding: 0 12px 24px; }
+nav a { display: flex; align-items: center; gap: 11px; padding: 11px 12px; margin-bottom: 4px; border-radius: 10px; color: var(--quiet); font-weight: 500; }
+nav a:hover { background: var(--page); text-decoration: none; }
+nav a[aria-current] { background: #CFF7EC; color: var(--ink); font-weight: 600; }
+main { padding: 24px 24px 40px; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+header h1 { font-size: 26px; letter-spacing: -.02em; } header p { color: var(--quiet); }
+.row { display: grid; gap: 16px; margin-bottom: 16px; }
+.panel { padding: 20px 22px; border-radius: 16px; }
+h2 { font-size: 15px; } .sub { color: var(--quiet); font-size: 13px; }
+.tiles { grid-template-columns: 2.1fr 1fr 1.1fr 1fr; }
+.tile { display: flex; flex-direction: column; }
+.fig { font-size: 25px; font-weight: 600; letter-spacing: -.05em; line-height: 1.2; margin: 8px 0 4px; } .hero .fig { font-size: 42px; line-height: 1.1; margin-top: 4px; }
+.hero .split { margin-top: auto; padding-top: 14px; } .hero .split i { height: 16px; border-radius: 4px; }
+.hero .key { display: grid; grid-template-columns: repeat(4, auto); } .hero .key .mono { flex-basis: 100%; padding-left: 15px; } .hero .key li { flex-wrap: wrap; row-gap: 0; }
+.key { display: flex; justify-content: space-between; margin-top: 10px; font-size: 12.5px; } .key li { display: flex; align-items: center; gap: 6px; }
+.due { margin-top: 10px; display: grid; gap: 8px; } .due p { display: flex; align-items: baseline; gap: 9px; border-radius: 10px; padding: 8px 12px; background: var(--page); } .due p.late { background: #FDE9EE; font-weight: 600; } .due b { font-size: 20px; line-height: 1; }
+.charts { grid-template-columns: 1.6fr 1fr; } .charts .top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; } .charts .top b { font-size: 20px; letter-spacing: -.04em; }
+.flow { margin: 16px -22px -20px; } .flow ul { display: grid; grid-template-columns: repeat(5, 1fr); } .flow li { padding: 0 8px 0 22px; }
+.flow li b { display: block; font-size: 22px; letter-spacing: -.05em; line-height: 1.3; } .flow svg { display: block; width: 100%; height: 190px; border-radius: 0 0 16px 16px; }
+.flow .name { display: flex; align-items: center; gap: 7px; font-weight: 600; }
+.lists { grid-template-columns: 1fr 1fr; margin: 0; align-items: start; }
+.group { font-size: 13px; font-weight: 600; margin: 16px 0 6px; display: flex; gap: 6px; }
+.fu li { display: flex; gap: 12px; align-items: center; padding: 9px 12px; border-radius: 10px; background: var(--page); margin-bottom: 6px; } .fu li.over { background: #FDE9EE; }
+.fu li > div { flex: 1; min-width: 0; } .fu small, .ra small { font-size: 13px; } .text { font-weight: 500; } .when { font-size: 12.5px; white-space: nowrap; }
+.ra ul { margin-top: 16px; } .ra li { display: flex; gap: 14px; padding-bottom: 19px; position: relative; }
+.ra li:not(:last-child)::before { content: ""; position: absolute; left: 16px; top: 34px; bottom: 0; width: 2px; background: var(--line); } .ra li:last-child { padding: 0; }
+.ra .node { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; } .ra .node svg.i { width: 16px; height: 16px; }
+.node.call { background: #FEF0D2; } .node.email { background: #FDE2D9; } .node.note { background: #E4EBED; } .node.stage { background: #CFE8F0; }
+/* Pipeline */
+.share { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; margin-bottom: 16px; }
+.share dl { display: flex; gap: 32px; } .share dt { color: var(--quiet); font-size: 13px; } .share dd { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.05em; }
+.share .split i { height: 20px; border-radius: 4px; } .share .key { margin-top: 8px; justify-content: flex-start; gap: 2px; } 
+.scroll { overflow-x: auto; margin: 0 -24px; padding: 0 24px 24px; }
+.board { display: grid; grid-template-columns: repeat(6, minmax(160px, 1fr)); gap: 10px; }
+.col { border-radius: 16px; padding: 14px 8px 8px; background: color-mix(in srgb, var(--c) var(--tint), #fff); }
+.col .top { padding: 0 6px; } .col h2 { display: flex; align-items: center; gap: 8px; } .col h2 .n { margin-left: auto; background: #fff; border-radius: 20px; font-size: 12px; padding: 1px 8px; }
+.col .big { font-size: 19px; font-weight: 600; letter-spacing: -.05em; margin-top: 8px; } .col .exp { font-size: 12.5px; }
+.add { width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border-radius: 10px; font-weight: 600; font-size: 13px; background: rgb(255 255 255 / .6); margin: 12px 0 8px; } .add:hover { background: #fff; } .add svg.i { width: 15px; height: 15px; }
+.card { display: block; color: inherit; background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 8px; box-shadow: 0 1px 3px rgb(7 59 76 / .07); } .card:hover { text-decoration: none; box-shadow: 0 6px 18px rgb(7 59 76 / .14); }
+.card .head { display: flex; gap: 8px; justify-content: space-between; align-items: flex-start; } .card .value { font-size: 17px; font-weight: 600; letter-spacing: -.05em; }
+.card h3 { font-size: 13.5px; margin-top: 4px; } .card .org { font-size: 12.5px; color: var(--quiet); }
+.card .who { width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--c) 35%, #fff); display: grid; place-items: center; font-size: 10.5px; font-weight: 700; flex: none; }
+.prob { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 10px 0 6px; } .prob span:first-child { flex: 1; height: 6px; border-radius: 3px; background: var(--line); } .prob i { display: block; height: 6px; border-radius: 3px; background: var(--c); }
+.card .date { font-size: 12px; display: flex; justify-content: space-between; align-items: center; color: var(--quiet); } .card .date.late { color: var(--late); font-weight: 600; }
+@media (max-width: 1439px) { .card { padding: 11px 10px; } .share { gap: 24px; } .share dl { gap: 22px; } .share dd { font-size: 21px; } }
+@media (max-width: 1279px) { .share { grid-template-columns: 1fr; gap: 16px; } }
+</style>
+<script src="shared/data.js"></script>
+<script>
+// Each band is as tall as the value that reached its stage, and eases into the next one
+const flow = () => {
+  const W = 1000, H = 190, seg = W / 5, gap = 2, half = v => v / FUNNEL[0].value * (H - 24) / 2, mid = H / 2 + 2;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${FUNNEL.map((s, i) => {
+    const x = i * seg, e = x + seg - (i < 4 ? gap : 0), a = half(s.value), b = half((FUNNEL[i + 1] || s).value), t = x + seg * .55, m = (t + e) / 2;
+    return `<path style="fill:var(--${s.id})" d="M${x},${mid - a}H${t}C${m},${mid - a} ${m},${mid - b} ${e},${mid - b}V${mid + b}C${m},${mid + b} ${m},${mid + a} ${t},${mid + a}H${x}Z"/>`;
+  }).join('')}</svg>`;
+};
+const key = values => `<ul class="key">${OPEN_BY_STAGE.map(s => `<li${values ? '' : ` style="flex:${s.value} 0 0;min-width:0"`}><i class="dot" style="${color(s.id)}"></i>${s.name} <span class="mono quiet">${short(s.value)}</span></li>`).join('')}</ul>`;
+const followUps = (title, list, cls) => `<h3 class="group ${cls && 'late'}">${title}<span class="mono">${list.length}</span></h3><ul>${list.map(f => `<li class="${cls}"><input type="checkbox" aria-label="Mark done: ${f.text}"><div><p class="text">${f.text}</p><small><a href="#dashboard">${f.about}</a></small></div><span class="when mono ${cls ? 'late' : 'quiet'}">${day(f.date)}</span></li>`).join('')}</ul>`;
+const render = () => `${sidebar()}<main>
+<section data-screen="dashboard">
+  <header><div><h1>Dashboard</h1><p>Friday, ${day(TODAY)}</p></div>${addDeal}</header>
+  <div class="row tiles">
+    <section class="panel tile hero"><h2>Open pipeline</h2><p class="fig mono">${usd(OPEN.value)}</p><p class="quiet">${OPEN.n} open deals</p>${stageSplit()}${key(true)}</section>
+    <section class="panel tile"><h2>Expected revenue</h2><p class="fig mono">${usd(OPEN.expected)}</p><p class="quiet">From the open deals</p></section>
+    <section class="panel tile"><h2>Won this month</h2><p class="fig mono">${usd(THIS_MONTH.value)}</p><p class="quiet">${plural(THIS_MONTH.n, 'deal')}</p><p style="color:var(--green-text);font-weight:500;margin-top:auto">${wonChange()}</p></section>
+    <section class="panel tile"><h2>Follow-ups</h2><div class="due"><p class="late"><b class="mono">${OVERDUE.length}</b>Overdue</p><p><b class="mono">${UPCOMING.length}</b>Next 7 days</p></div></section>
+  </div>
+  <div class="row charts">
+    <section class="panel"><div class="top"><div><h2>Revenue won</h2><p class="sub">By month, last 12 months</p></div><b class="mono">${usd(WON_YEAR.value)}</b></div><div class="chart" id="line"></div></section>
+    <section class="panel"><div class="top"><div><h2>Deals won</h2><p class="sub">By month, last 12 months</p></div><b class="mono">${WON_YEAR.n}</b></div><div class="chart" id="bars"></div></section>
+  </div>
+  <section class="panel row" style="display:block"><h2>Sales funnel</h2><p class="sub">Value that reached each stage, from deals added in the last 12 months</p>
+    <div class="flow"><ul>${FUNNEL.map((s, i) => `<li><span class="name"><i class="dot" style="${color(s.id)}"></i>${s.name}</span><b class="mono">${short(s.value)}</b><span class="quiet">${s.n} deals${i ? `, ${s.share}% of ${FUNNEL[i - 1].name}` : ' added'}</span></li>`).join('')}</ul>${flow()}</div></section>
+  <div class="row lists">
+    <section class="panel fu"><h2>Follow-ups</h2>${followUps('Overdue', OVERDUE, 'over')}${followUps('Next 7 days', UPCOMING, '')}</section>
+    <section class="panel ra"><h2>Recent activity</h2><ul>${RECENT.map(r => `<li><span class="node ${r.type}">${icon(r.type)}</span><div><p class="text">${r.text}</p><small><a href="#dashboard">${r.about}</a> <span class="quiet mono" style="font-size:12px;margin-left:6px">${r.when}</span></small></div></li>`).join('')}</ul></section>
+  </div>
+</section>
+<section data-screen="pipeline">
+  <header><h1>Pipeline</h1>${addDeal}</header>
+  <section class="panel share"><dl><div><dt>Open deals</dt><dd class="mono">${OPEN.n}</dd></div><div><dt>Total value</dt><dd class="mono">${usd(OPEN.value)}</dd></div><div><dt>Expected revenue</dt><dd class="mono">${usd(OPEN.expected)}</dd></div></dl><div>${stageSplit()}${key()}</div></section>
+  <div class="scroll"><div class="board">${COLUMNS.map(c => `<section class="col" style="${color(c.id)};--tint:${{ new: 45, qualified: 38, proposal: 32, negotiation: 28, won: 24, lost: 24 }[c.id]}%" aria-label="${c.name}"><div class="top">
+    <h2><i class="dot"></i>${c.name}<span class="n mono">${c.n}</span></h2><p class="big mono">${usd(c.value)}</p><p class="exp"><span class="mono">${usd(c.expected)}</span> expected</p></div>
+    <button class="add">${icon('plus')}Add deal</button>
+    ${c.cards.map(d => `<a class="card" href="#pipeline"><div class="head"><span class="value mono">${usd(d.value)}</span><span class="who" title="${d.contact}">${d.initials}</span></div><h3>${d.name}</h3><p class="org">${d.org}</p><div class="prob"><span><i style="width:${d.p}%"></i></span><span class="mono">${d.p}%</span></div><p class="date ${d.late ? 'late' : ''}"><span class="mono">${day(d.close)}</span>${d.late ? '<span class="tag-late">Late</span>' : ''}</p></a>`).join('')}
+  </section>`).join('')}</div></div>
+</section></main>`;
+const drawCharts = () => { lineChart(document.getElementById('line'), { h: 250, smooth: true, width: 3 }); barChart(document.getElementById('bars'), { h: 250, thick: 18 }); };
+</script>
+</head>
+<body></body>
+</html>

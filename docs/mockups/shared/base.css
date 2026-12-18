@@ -1,0 +1,50 @@
+/* Tokens and basics shared by the three mockups. Values come from docs/spec.md, Visual design. */
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); font-weight: 100 800; }
+
+:root {
+  --page: #F0F4F5; --ink: #073B4C; --quiet: #4E6A76; --mist: #CDD8DB; --line: #E4EBED;
+  --green: #06D6A0; --green-text: #05795B; --marigold: #FFC145; --coral: #F78C6B;
+  --cerulean: #118AB2; --link: #0D7396; --raspberry: #EF476F; --late: #C8244D;
+  --new: #ACD6E4; --qualified: #7CBFD5; --proposal: #4DA7C5; --negotiation: #118AB2; --won: #06D6A0; --lost: #9DB0B7;
+  --shadow: 0 1px 2px rgb(7 59 76 / .04), 0 4px 16px rgb(7 59 76 / .05);
+  --mono: "JetBrains Mono", monospace; --serif: "Instrument Serif", serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--page); color: var(--ink); font: 14px/1.45 "Instrument Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-weight: 600; line-height: 1.25; }
+ul { list-style: none; padding: 0; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.quiet { color: var(--quiet); }
+.late { color: var(--late); }
+.panel { background: #fff; border-radius: 12px; box-shadow: var(--shadow); }
+.primary { display: inline-flex; align-items: center; gap: 6px; background: var(--green); color: var(--ink); font-weight: 600; border-radius: 8px; padding: 9px 14px; }
+.primary:hover { background: #05C793; }
+.primary svg.i { width: 16px; height: 16px; stroke-width: 2.25; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
+.tag-late { display: inline-block; background: var(--late); color: #fff; font-weight: 700; font-size: 11px; line-height: 1; padding: 3px 6px; border-radius: 5px; }
+.split { display: flex; gap: 2px; }
+.split i { display: block; background: var(--c); border-radius: 2px; }
+input[type=checkbox] { appearance: none; width: 18px; height: 18px; border-radius: 5px; background: #fff; box-shadow: inset 0 0 0 1.5px #7E969F; cursor: pointer; flex: none; }
+input[type=checkbox]:checked { background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23073B4C' stroke-width='3.5'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat; box-shadow: none; }
+[data-screen] { display: none; }
+body.dashboard [data-screen=dashboard], body.pipeline [data-screen=pipeline] { display: block; }
+
+/* Charts */
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text { font: 11.5px var(--mono); fill: var(--quiet); letter-spacing: -.02em; }
+.chart text.strong { fill: var(--ink); font-weight: 600; font-size: 12.5px; }
+.chart .grid { stroke: var(--line); }
+.chart .hit { fill: transparent; }
+.chart .mark { opacity: 0; }
+.chart g:hover > .mark, .chart g:focus > .mark { opacity: 1; }
+.chart g:focus { outline: none; }
+#tip { position: fixed; z-index: 9; pointer-events: none; background: var(--ink); color: #fff; border-radius: 8px; padding: 7px 10px; font-size: 12.5px; transform: translate(-50%, calc(-100% - 12px)); white-space: nowrap; display: none; }
+#tip b { display: block; font-family: var(--mono); font-weight: 600; }
